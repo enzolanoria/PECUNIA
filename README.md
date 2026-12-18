@@ -1,0 +1,44 @@
+# PECUNIA
+
+PECUNIA is a personal finance tracker for Philippine pesos (₱). Log income and expenses, see where your money goes, and save toward goals with ZENO, a lime-green hooded cat who cheers you on.
+
+## Quick start
+
+1. Clone this repository or download and extract the ZIP.
+2. Open `index.html` in a modern browser. All scripts, fonts, and images are bundled with the project.
+3. Choose **Explore as guest** on your first visit or **Continue local demo** on a return visit.
+
+**Every page load opens Sign in.** The demo uses one shared local profile and accepts sample credentials without verifying them. Use a sample password. Transactions, savings, and preferences live in the browser’s `localStorage`. Clearing site data can erase them.
+
+## Track your money
+
+- **Home** shows your combined balance, savings progress, spending by category, and recent transactions. Select a chart segment to see the entries behind it.
+- **Accounts** lets you manage balances and review activity for each account.
+- **Transactions** lets you log cash in and cash out, search and filter entries, and edit or delete records.
+- **Savings** lets you set an overall target, create individual goals, and assign contributions to a goal.
+- **Settings** lets you edit your profile, switch between Light, Plum, and Violet themes, and choose an accent color.
+
+## Meet ZENO
+
+Drag ZENO to rotate the 3D model. Tap the cat on the dashboard for a reaction and a tip based on your entries. ZENO follows your cursor, naps after 45 seconds of inactivity, and celebrates when you reach a goal.
+
+Each goal gets its own encouragement based on the percentage saved. Your **overall savings target** unlocks outfits. Choose **Dress ZENO** on Home, Savings, or Settings to wear one. Once unlocked, a look stays available even if you raise your target.
+
+| Classic | Specs | Violet hoodie | Crown |
+| :---: | :---: | :---: | :---: |
+| <img src="assets/classic.png" width="140" alt="ZENO in a lime hood"> | <img src="assets/specs.png" width="140" alt="ZENO wearing round gold glasses"> | <img src="assets/hoodie.png" width="140" alt="ZENO in a violet hoodie"> | <img src="assets/crown.png" width="140" alt="ZENO wearing a gold crown"> |
+| Available from the start | 25% saved | 50% saved | 100% saved |
+
+## Project structure
+
+| File | Purpose |
+| --- | --- |
+| [index.html](index.html) | Sign-in screen, app views, and dialogs |
+| [app.js](app.js) | Transactions, savings, local storage, and ZENO’s dialogue |
+| [zeno.js](zeno.js) | Three.js model, expressions, and animations |
+| [styles.css](styles.css) and [zeno.css](zeno.css) | Responsive layouts, themes, and mascot styling |
+| [assets/](assets/) | Local dependencies, fonts, and outfit previews |
+
+The 3D model uses WebGL 2 and respects the device’s reduced-motion preference. Browsers without WebGL 2 display a still image of the selected outfit.
+
+The bundled [Three.js license](assets/THREE-LICENSE.txt) and [Outfit font license](assets/OUTFIT-LICENSE.txt) cover their respective assets.
