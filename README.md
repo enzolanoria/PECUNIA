@@ -2,7 +2,17 @@
 
 PECUNIA is a personal finance tracker for Philippine pesos (₱). Log income and expenses, see where your money goes, and save toward goals with ZENO, a lime-green hooded cat who cheers you on.
 
-## Quick start
+## Open the website
+
+**[Launch PECUNIA](https://pecunia-ptto.netlify.app/)**
+
+1. Open the link above in your browser.
+2. Enter an optional display name and choose **Open demo**, or select **Explore as guest**.
+3. Start tracking sample transactions and savings goals with ZENO. Returning visitors can choose **Continue local demo**.
+
+Your demo entries are saved in your browser. If Netlify requests access, the site owner may need to enable public visibility.
+
+## Quick start (local)
 
 1. Clone this repository or download and extract the ZIP.
 2. Open `index.html` in a modern browser. All scripts, fonts, and images are bundled with the project.
