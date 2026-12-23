@@ -10,6 +10,12 @@ PECUNIA is a personal finance tracker for Philippine pesos (₱). Log income and
 
 **Public demo:** use sample financial information. The demo opens a shared local profile without authentication. Transactions, savings, and preferences live in the browser’s `localStorage`. Anyone using that browser profile can open them. Clearing site data can erase them.
 
+## Deploy to Netlify
+
+1. Import the PECUNIA Git repository in Netlify.
+2. Leave the base directory and build command blank, and set the publish directory to `.`. No environment variables are required. The included `netlify.toml` supplies these build settings and security headers.
+3. Deploy and check the welcome screen, a sample transaction, savings, and persistence after refresh.
+
 ## Deploy to Vercel
 
 1. Import the PECUNIA repository into Vercel and select the directory containing `index.html`.
