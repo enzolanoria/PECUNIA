@@ -139,7 +139,6 @@
 
   let state = loadState();
   let activeView = "home";
-  let authMode = "signin";
   let entryMode = "income";
   let dialogKind = "transaction";
   let editingTransactionId = null;
@@ -828,38 +827,17 @@
       '<button type="button" class="profile-menu-item profile-menu-item--logout" data-profile-action="logout">' + svgIcon("signout") + "Log out</button>";
   }
 
-  // Local sign-in and welcome flow.
-  function startAuth(mode) {
-    authMode = mode;
-    const signup = mode === "signup";
-    $("#signInTab").classList.toggle("is-active", !signup);
-    $("#signUpTab").classList.toggle("is-active", signup);
-    $("#signInTab").setAttribute("aria-selected", String(!signup));
-    $("#signUpTab").setAttribute("aria-selected", String(signup));
-    $("#authNameWrap").classList.toggle("is-hidden", !signup);
-    $("#authName").disabled = !signup;
-    $("#authName").required = signup;
-    $("#authPassword").autocomplete = signup ? "new-password" : "current-password";
-    $("#authTitle").textContent = signup ? "Create your account" : "Welcome back";
-    $("#authDescription").textContent = signup ? "Start tracking your money with ZENO." : "Sign in to pick up where you left off.";
-
-  $("#authSubmit span").textContent = signup ? "Create your space" : "Sign in";
-    $("#authName").value = "";
-    $("#authEmail").value = state.user && state.user.email ? state.user.email : "";
-    $("#authPassword").value = "";
+  // Open the shared, browser-local demo profile.
+  function startAuth() {
+    $("#authTitle").textContent = state.user ? "Welcome back" : "Welcome to PECUNIA";
+    $("#authName").value = state.user?.name || "";
   }
 
-  function signIn(name, email) {
-    const cleanedEmail = email.trim().toLowerCase();
-    const cleanName = (name || "").trim();
-    if (!state.user || state.user.email !== cleanedEmail || cleanName) {
-      state.user = {
-        name: cleanName || (state.user && state.user.name) || cleanedEmail.split("@")[0],
-        email: cleanedEmail
-      };
-    } else if (!state.user.name) {
-      state.user.name = cleanedEmail.split("@")[0];
-    }
+  function signIn(name) {
+    state.user = {
+      name: (name || "").trim() || state.user?.name || "Guest",
+      email: state.user?.email || ""
+    };
     state.loggedIn = true;
     activeView = "home";
     persist();
@@ -879,7 +857,7 @@
     appShell.classList.add("is-hidden");
     authScreen.classList.remove("is-hidden");
     closePopovers();
-    startAuth("signin");
+    startAuth();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1024,16 +1002,17 @@
           value="${esc(userName())}">
       </label>
       <label class="field">
-        <span>Email address</span>
+        <span>Sample email (optional)</span>
         <input
           id="profileEmailInput"
           type="email"
-          autocomplete="email"
-          value="${esc(state.user && state.user.email ? state.user.email : "")}" required>
+          autocomplete="off"
+          placeholder="demo@example.com"
+          value="${esc(state.user && state.user.email ? state.user.email : "")}">
       </label>
       <p class="account-field-hint">
         ${svgIcon("info")}
-        These details stay in this browser. Your password is not saved.
+        These details stay in this browser. Use sample information.
       </p>
     `;
     $("#saveEntryButton").innerHTML = 'Save details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
@@ -1275,12 +1254,12 @@
   function saveProfile() {
     const name = $("#profileNameInput").value.trim();
     const email = $("#profileEmailInput").value.trim().toLowerCase();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       showDialogError("Enter a valid email address.");
       $("#profileEmailInput").focus();
       return;
     }
-    state.user = { name: name || email.split("@")[0], email };
+    state.user = { name: name || email.split("@")[0] || "Guest", email };
     persist();
     closeEntryDialog();
     renderAll();
@@ -1388,7 +1367,7 @@
   function setupModel() {
     zeno = createZeno($("#portrait"));
     if (state.user) $("#demo").textContent = "Continue local demo →";
-    $("#demo").onclick = () => signIn(state.user?.name || "Guest", state.user?.email || "guest@example.com");
+    $("#demo").onclick = () => signIn(state.user?.name || "Guest");
     $("#greet").onclick = () => {
       play();
       const greetings = ["High paw! Ready to start saving?", "Yes, the ears are real.", "My favorite number? Whatever you save today."];
@@ -1444,20 +1423,9 @@
     document.addEventListener("input", (event) => {
       if (event.target.matches && event.target.matches("input, textarea, select")) setMascotPose("thinking", 950);
     });
-    $("#signInTab").addEventListener("click", () => startAuth("signin"));
-    $("#signUpTab").addEventListener("click", () => startAuth("signup"));
     $("#authForm").addEventListener("submit", (event) => {
       event.preventDefault();
-      if (!event.currentTarget.reportValidity()) return;
-      const name = authMode === "signup" ? $("#authName").value : "";
-      signIn(name, $("#authEmail").value);
-    });
-    $("#passwordToggle").addEventListener("click", () => {
-      const input = $("#authPassword");
-      const visible = input.type === "password";
-      input.type = visible ? "text" : "password";
-      $("#passwordToggle").setAttribute("aria-label", visible ? "Hide password" : "Show password");
-      $("#passwordToggle").setAttribute("aria-pressed", String(visible));
+      signIn($("#authName").value);
     });
     $("#logoutButton").addEventListener("click", signOut);
     $("#notificationButton").addEventListener("click", openNotifications);
@@ -1593,7 +1561,7 @@
     bindEvents();
     setupModel();
     state.loggedIn = false;
-    startAuth("signin");
+    startAuth();
     authScreen.classList.remove("is-hidden");
     appShell.classList.add("is-hidden");
   }

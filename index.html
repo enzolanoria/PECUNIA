@@ -11,21 +11,7 @@
     <meta property="og:description" content="Track cash in, cash out, and every account in one place.">
     <meta property="og:type" content="website">
     <title>PECUNIA — money in view</title>
-    <script>
-      try {
-        for (const key of ["theme", "accent", "state", "settings"]) {
-          const previous = localStorage.getItem("pecunia." + key + ".v1");
-          const current = "pecunia." + key + ".v2";
-          if (previous !== null && localStorage.getItem(current) === null) localStorage.setItem(current, previous);
-        }
-        const savedTheme = localStorage.getItem("pecunia.theme.v2");
-        document.documentElement.dataset.theme = ["light", "dark", "violet"].includes(savedTheme) ? savedTheme : "dark";
-        document.documentElement.dataset.accent = localStorage.getItem("pecunia.accent.v2") || "lime";
-      } catch (error) {
-        document.documentElement.dataset.theme = "dark";
-        document.documentElement.dataset.accent = "lime";
-      }
-    </script>
+    <script src="theme.js"></script>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%23B6E865'/%3E%3Cpath d='M12 10h16v5H17v5h9v5h-9v7h-5z' fill='%232C0E45'/%3E%3C/svg%3E">
@@ -52,43 +38,21 @@
         </div>
       </div>
       <section class="auth-card">
-        <h1 id="authTitle">Welcome back</h1>
-        <p id="authDescription" class="auth-description">Pick up where you left off.</p>
-        <div class="auth-toggle" role="tablist" aria-label="Choose sign in or sign up"><button class="auth-tab is-active" type="button" role="tab" id="signInTab" aria-selected="true">Sign in</button><button class="auth-tab" type="button" role="tab" id="signUpTab" aria-selected="false">Sign up</button></div>
-        <form id="authForm" class="auth-form"><label class="field auth-name-field is-hidden" id="authNameWrap">
-          <span>Your name</span>
-          <input id="authName" name="name" autocomplete="name" placeholder="How should we greet you?" disabled>
-        </label><label class="field">
-          <span>Email address</span>
-          <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-        </label><label class="field">
-          <span>Password</span>
-          <span class="password-field">
-            <input
-                id="authPassword"
-                name="password"
-                type="password"
-                autocomplete="current-password"
-                placeholder="At least 8 characters"
-                minlength="8"
-                required>
-            <button class="password-toggle" type="button" id="passwordToggle" aria-label="Show password" aria-pressed="false">
-
-
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z"/>
-                  <circle cx="12" cy="12" r="2.6"/></svg>
-            </button>
-          </span>
-        </label><button class="button button--brand auth-submit" id="authSubmit" type="submit">
-          <span>Sign in</span>
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
+        <h1 id="authTitle">Welcome to PECUNIA</h1>
+        <p id="authDescription" class="auth-description">Explore your local budgeting demo with ZENO.</p>
+        <form id="authForm" class="auth-form">
+          <label class="field">
+            <span>Display name (optional)</span>
+            <input id="authName" maxlength="48" autocomplete="off" placeholder="How should we greet you?">
+          </label>
+          <button class="button button--brand auth-submit" id="authSubmit" type="submit">
+            <span>Open demo</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
         </form>
         <button class="demo" type="button" id="demo">Explore as guest →</button>
-        <p class="auth-legal">Local demo · This browser shares one profile. Use a sample password.</p>
+        <p class="auth-legal">Public demo · Use sample data. Entries stay in this browser and anyone using this browser profile can open them.</p>
+        <noscript>Enable JavaScript to explore PECUNIA.</noscript>
       </section>
     </main>
     <div id="appShell" class="app-shell is-hidden"><svg class="app-contours" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
@@ -104,7 +68,7 @@
         <span class="brand-mark" aria-hidden="true"><span class="brand-word">PECUN<span class="brand-i">I<span class="brand-dot"></span></span>A</span></span>
         <span class="brand-orbit" aria-hidden="true"></span>
       </a>
-        <div class="sidebar-user"><span id="sidebarAvatar" class="avatar" aria-hidden="true">P</span><span class="sidebar-user-copy"><strong id="sidebarName">Your space</strong><small>Personal account</small></span><svg class="sidebar-user-chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="sidebar-user"><span id="sidebarAvatar" class="avatar" aria-hidden="true">P</span><span class="sidebar-user-copy"><strong id="sidebarName">Your space</strong><small>Local demo profile</small></span><svg class="sidebar-user-chevron" viewBox="0 0 24 24" aria-hidden="true">
             <path d="m8 10 4 4 4-4"/></svg></div>
         <p class="nav-label">WORKSPACE</p>
         <nav class="primary-nav" aria-label="Views"><button class="nav-item is-active" type="button" data-view="home">
@@ -510,7 +474,7 @@
                   </details>
                   <details class="settings-faq">
                     <summary>Does PECUNIA connect to my bank?<span class="faq-chevron" aria-hidden="true"></span></summary>
-                    <p>No. Add cash in, cash out, accounts, and savings yourself. The sign-in screen is a local demo and does not verify an account.</p>
+                    <p>No. Add cash in, cash out, accounts, and savings yourself. The demo uses a local profile without account authentication.</p>
                   </details>
                   <details class="settings-faq">
                     <summary>How do I update a balance?<span class="faq-chevron" aria-hidden="true"></span></summary>
@@ -528,21 +492,21 @@
               </section>
               <section class="settings-about-section settings-document" id="settingsPrivacy" aria-labelledby="privacyTitle">
                 <h3 id="privacyTitle">Privacy policy</h3>
-                <p class="settings-document-updated">PECUNIA local demo · Updated December 6, 2026</p>
+                <p class="settings-document-updated">PECUNIA local demo · Updated December 23, 2026</p>
                 <div class="settings-prose">
                   <h4>Information you enter</h4>
-                  <p>Your name, account details, transactions, savings, and preferences are stored in this browser using local storage. This demo has no account service or bank connection, and its sign-in form does not verify or transmit a password.</p>
+                  <p>Your name, account details, transactions, savings, and preferences are stored in this browser using local storage. This demo has no account service or bank connection. Use sample information and avoid entering sensitive financial details.</p>
                   <h4>Device and browser storage</h4>
                   <p>Anyone with access to this browser profile may be able to view its saved demo data. Clearing the site’s browser storage may delete that data. PECUNIA does not provide a cloud backup or cross-device sync.</p>
                   <h4>Third-party resources</h4>
-                  <p>The page loads fonts and display libraries from external content providers. When your browser requests those resources, those providers may receive standard connection information such as your IP address and browser details under their own privacy practices.</p>
+                  <p>Fonts and display libraries are bundled with PECUNIA. The hosting provider receives standard web requests when loading the website and its assets.</p>
                   <h4>Your choices</h4>
                   <p>You can change the color theme at any time. You can remove saved information through your browser’s site data controls. This demo does not include an in-app account deletion service.</p>
                 </div>
               </section>
               <section class="settings-about-section settings-document" id="settingsTerms" aria-labelledby="termsTitle">
                 <h3 id="termsTitle">Terms and conditions</h3>
-                <p class="settings-document-updated">PECUNIA local demo · Updated December 6, 2026</p>
+                <p class="settings-document-updated">PECUNIA local demo · Updated December 23, 2026</p>
                 <div class="settings-prose">
                   <h4>A personal tracking demo</h4>
                   <p>PECUNIA helps you record information you choose to enter. It is a local budgeting demo, not a bank, payment service, or financial adviser.</p>

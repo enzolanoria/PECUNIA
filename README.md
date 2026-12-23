@@ -6,9 +6,17 @@ PECUNIA is a personal finance tracker for Philippine pesos (₱). Log income and
 
 1. Clone this repository or download and extract the ZIP.
 2. Open `index.html` in a modern browser. All scripts, fonts, and images are bundled with the project.
-3. Choose **Explore as guest** on your first visit or **Continue local demo** on a return visit.
+3. Enter an optional display name or choose **Explore as guest**. Returning visitors can choose **Continue local demo**.
 
-**Every page load opens Sign in.** The demo uses one shared local profile and accepts sample credentials without verifying them. Use a sample password. Transactions, savings, and preferences live in the browser’s `localStorage`. Clearing site data can erase them.
+**Public demo:** use sample financial information. The demo opens a shared local profile without authentication. Transactions, savings, and preferences live in the browser’s `localStorage`. Anyone using that browser profile can open them. Clearing site data can erase them.
+
+## Deploy to Vercel
+
+1. Import the PECUNIA repository into Vercel and select the directory containing `index.html`.
+2. Choose **Other** as the framework preset. The included `vercel.json` sets the static deployment and security headers. No build command, install command, or environment variables are needed.
+3. Deploy and open the preview URL. Confirm the demo opens, transactions and savings persist after reload, and ZENO displays.
+
+This deployment is intended for sample data. The site stores records in each browser on its own origin; existing local-file demo data will not automatically appear on the deployed domain.
 
 ## Track your money
 
@@ -33,7 +41,9 @@ Each goal gets its own encouragement based on the percentage saved. Your **overa
 
 | File | Purpose |
 | --- | --- |
-| [index.html](index.html) | Sign-in screen, app views, and dialogs |
+| [index.html](index.html) | Demo welcome screen, app views, and dialogs |
+| [theme.js](theme.js) | Theme initialization and local storage migration |
+| [vercel.json](vercel.json) | Static hosting configuration and security headers |
 | [app.js](app.js) | Transactions, savings, local storage, and ZENO’s dialogue |
 | [zeno.js](zeno.js) | Three.js model, expressions, and animations |
 | [styles.css](styles.css) and [zeno.css](zeno.css) | Responsive layouts, themes, and mascot styling |
